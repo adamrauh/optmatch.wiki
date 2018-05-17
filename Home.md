@@ -36,9 +36,5 @@ I think that this can be achieved if users are required to pass an `optmatch` ob
 We should make use of new functionality allowing for quick comparison of `optmatch` objects when possible.
 ## Logic for determining each scenarios
 **How can changes in the data from one problem to another be detected?**
-  * We can't detect modifications in the data set unless both the old and new data sets are passed in, somehow.
-  * If this is made as a requirement, there might be some additional calculations that can be made to help improve initial node prices.
-  Alternatively, we can relax this requirement and do the best we can. This is reasonable since any well informed initial values will likely greatly increase performance over a cold start, even if there are possibilities for further marginal improvements. Requiring that users maintain old data sets seems unreasonable and difficult. I have no reason to believe the tradeoff of storing all that data would be worth the speed improvement.
-    * This seems to suggest that scenarios 1 and 3 would be handled somewhat similarly.
-
-  * Saving a formula with each `optmatch` object has a number benefits. First, it can help identify which parameters have been tweaked, if any. Additionally, it can help identify how data has been sub-grouped (if at all). Thus, it is helpful in identifying the appropriate set of processes to kick off at a minimal storage expense.  
+  
+  * Saving a formula with each `optmatch` object has a number benefits. First, it can help identify which parameters have been tweaked, if any. Additionally, it can help identify how data has been sub-grouped (if at all). We can also evaluate what was passed in previously, as long as environments haven't been cleared/deleted. 
